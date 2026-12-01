@@ -1,0 +1,22 @@
+DEMO YAURI — Proyecto final
+
+Descomprime esta carpeta y abre index.html. No requiere instalación para uso en el navegador.
+Datos ficticios. No cargar datos reales. Sin autenticación ni servidor.
+
+1. Descomprimir Demo_Yauri.zip y abrir index.html. Mantener core.js en la misma carpeta. La demo utiliza datos ficticios y puede ejecutarse sin conexión después de obtener los archivos.
+
+2. Seleccionar la fecha 2026-12-01. Verificar venta S/ 48.00, cobro S/ 32.00, deuda S/ 16.00 y saldo de C001 de 4 bidones. Si existen cambios previos, usar Restablecer datos de ejemplo.
+
+3. Elegir Entrega, escribir E002, seleccionar P001 y cantidad 4. Registrar el movimiento. P001 debe quedar Entregado; las ventas serán S/ 80.00 y los cobros permanecerán en S/ 32.00.
+
+4. Pulsar Ventas del día y comprobar que el asistente cite E001 y E002. Consultar Bidones C001 y comprobar 8 envases. La respuesta se actualiza al realizar otra consulta.
+
+5. Intentar registrar nuevamente E002. El sistema debe rechazar el código duplicado. Probar un cobro mayor que S/ 48.00: debe rechazarse porque supera la deuda de P001.
+
+6. Seleccionar Cobro, código A002, P001 e importe 48. Registrar el pago. La deuda debe quedar en cero sin aumentar las ventas. Exportar datos JSON para conservar los movimientos de la demostración.
+
+7. Para repetir las pruebas automatizadas, instalar Node.js desde su proveedor oficial y ejecutar node test.js dentro de la carpeta. Comparar la salida con resultados_pruebas.txt. Abrir la demo no requiere Node.js.
+
+8. Antes de exponer, ensayar la secuencia y explicar que la demo es local, con pedidos precargados y un asistente por reglas. El uso multiusuario, las cuentas y el piloto son trabajo posterior. No cargar datos personales ni comerciales reales.
+
+Autor: Luiggi Remy Aragón Aparicio.
