@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');const c=require('./core.js');let n=0;const test=(name,f)=>{f();console.log('OK '+(++n)+' '+name)};
+test('Venta inicial 48',()=>assert.equal(c.metrics(c.initial(),'2026-12-01').sales,48));
+test('Cobro inicial 32',()=>assert.equal(c.metrics(c.initial(),'2026-12-01').cash,32));
+test('Deuda inicial 16',()=>assert.equal(c.metrics(c.initial(),'2026-12-01').debt,16));
+test('Saldo de bidones 4',()=>assert.equal(c.balance(c.initial(),'C001'),4));
+test('Cancelados excluidos: dos pendientes',()=>assert.deepEqual(c.metrics(c.initial(),'2026-12-01').pending.map(x=>x.id),['P001','P002']));
+test('Completar entrega genera venta y saldo',()=>{let s=c.initial();c.move(s,'deliveries',{id:'E002',order:'P001',date:'2026-12-01',qty:4});assert.equal(c.metrics(s,'2026-12-01').sales,80);assert.equal(c.balance(s,'C001'),8)});
+test('Duplicado no altera el registro',()=>{let s=c.initial();assert.throws(()=>c.move(s,'deliveries',{id:'E001',order:'P001',date:'2026-12-01',qty:1}));assert.equal(s.deliveries.length,1)});
+test('Sobreentrega rechazada',()=>assert.throws(()=>c.move(c.initial(),'deliveries',{id:'E002',order:'P001',date:'2026-12-01',qty:5})));
+test('Pedido cancelado bloqueado',()=>assert.throws(()=>c.move(c.initial(),'deliveries',{id:'E002',order:'P003',date:'2026-12-01',qty:1})));
+test('Cobro de otro día no altera venta',()=>{let s=c.initial();c.move(s,'payments',{id:'A002',order:'P001',date:'2026-12-02',amount:16});assert.equal(c.metrics(s,'2026-12-02').cash,16);assert.equal(c.metrics(s,'2026-12-02').sales,0);assert.equal(c.metrics(s,'2026-12-02').debt,0)});
+test('Sobrepago rechazado',()=>assert.throws(()=>c.move(c.initial(),'payments',{id:'A002',order:'P001',date:'2026-12-01',amount:17})));
+test('Devolución sobre saldo rechazada',()=>assert.throws(()=>c.move(c.initial(),'returns',{id:'R002',client:'C001',date:'2026-12-01',qty:5})));
+test('Consulta ambigua pide código',()=>assert.match(c.ask(c.initial(),'bidones','2026-12-01'),/código/));
+test('Chatbot no modifica información',()=>{let s=c.initial(),before=JSON.stringify(s);c.ask(s,'ventas','2026-12-01');assert.equal(JSON.stringify(s),before)});
+test('Periodo vacío devuelve cero',()=>assert.equal(c.metrics(c.initial(),'2026-12-03').sales,0));
+console.log('TOTAL '+n+' pruebas aprobadas. Datos ficticios; no validación empresarial.');
