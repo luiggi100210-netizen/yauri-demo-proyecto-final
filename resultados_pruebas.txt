@@ -1,0 +1,16 @@
+OK 1 Venta inicial 48
+OK 2 Cobro inicial 32
+OK 3 Deuda inicial 16
+OK 4 Saldo de bidones 4
+OK 5 Cancelados excluidos: dos pendientes
+OK 6 Completar entrega genera venta y saldo
+OK 7 Duplicado no altera el registro
+OK 8 Sobreentrega rechazada
+OK 9 Pedido cancelado bloqueado
+OK 10 Cobro de otro día no altera venta
+OK 11 Sobrepago rechazado
+OK 12 Devolución sobre saldo rechazada
+OK 13 Consulta ambigua pide código
+OK 14 Chatbot no modifica información
+OK 15 Periodo vacío devuelve cero
+TOTAL 15 pruebas aprobadas. Datos ficticios; no validación empresarial.
